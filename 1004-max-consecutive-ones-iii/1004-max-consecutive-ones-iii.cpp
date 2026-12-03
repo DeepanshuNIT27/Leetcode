@@ -1,22 +1,25 @@
 class Solution {
 public:
-// O(2N) approach
     int longestOnes(vector<int>& nums, int k) {
-        int zero = 0; 
-        int i = 0;
-        int n = nums.size();
-        int ans = 0;
-        for(int j=0;j<n;j++){
         
-         if(nums[j]==0) zero++;
-         
-          while(zero >k){
-            if(nums[i]==0) zero--;
+        int count0 = 0;
+        int result = 0;
+        int n = nums.size();
+
+        int i = 0;
+        int j=  0;
+
+        while(i<n){
+
+            if(nums[i] == 0) count0++;
+
+            while(count0>k){
+                if(nums[j]==0) count0--;
+                j++;
+            }
+            result = max(result , i-j+1);
             i++;
-          }
-         ans = max(ans,j-i+1);
         }
-  
-        return ans;
+return result;
     }
 };
